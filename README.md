@@ -1,1 +1,1 @@
-# dhoqidofiri.github.io
+# dhoqi.github.io
