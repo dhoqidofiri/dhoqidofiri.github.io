@@ -2,528 +2,17 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Materi pembelajaran Qawa'idul Fiqhiyah: Al-Umuru bi Maqashidiha.">
-<title>Al-Umuru bi Maqashidiha | Qawa'idul Fiqhiyah</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-<style>
-:root {
-  --primary: #123d32;
-  --secondary: #1c604a;
-  --gold: #c9a45c;
-  --cream: #f7f5ef;
-  --white: #ffffff;
-  --text: #26352f;
-  --muted: #718078;
-  --border: #e7e9e3;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 90px;
-}
-
-body {
-  font-family: 'Inter', sans-serif;
-  color: var(--text);
-  background: var(--cream);
-  line-height: 1.8;
-}
-
-a {
-  text-decoration: none;
-  color: inherit;
-}
-
-.container {
-  width: min(1120px, 90%);
-  margin: auto;
-}
-
-/* NAVBAR */
-
-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(18,61,50,.97);
-  backdrop-filter: blur(12px);
-  box-shadow: 0 4px 20px rgba(0,0,0,.08);
-}
-
-.navbar {
-  min-height: 72px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-}
-
-.brand {
-  color: white;
-  font-size: 18px;
-  font-weight: 800;
-  letter-spacing: .5px;
-}
-
-.brand span {
-  color: var(--gold);
-}
-
-.nav-links {
-  display: flex;
-  gap: 25px;
-  list-style: none;
-}
-
-.nav-links a {
-  color: #e5eee9;
-  font-size: 12px;
-  font-weight: 600;
-  transition: .3s;
-}
-
-.nav-links a:hover {
-  color: var(--gold);
-}
-
-/* HERO */
-
-.hero {
-  background:
-    radial-gradient(circle at 85% 20%, rgba(201,164,92,.15), transparent 30%),
-    linear-gradient(135deg, #102e27, #1b5945);
-  color: white;
-  padding: 100px 0 105px;
-  position: relative;
-  overflow: hidden;
-}
-
-.hero::after {
-  content: "الفقه";
-  position: absolute;
-  right: 5%;
-  bottom: -70px;
-  font-family: 'Amiri', serif;
-  font-size: 250px;
-  color: rgba(255,255,255,.035);
-  pointer-events: none;
-}
-
-.hero-content {
-  max-width: 850px;
-  position: relative;
-  z-index: 1;
-}
-
-.eyebrow {
-  color: var(--gold);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-}
-
-.hero h1 {
-  font-size: clamp(35px, 6vw, 65px);
-  line-height: 1.2;
-  margin: 22px 0 12px;
-  font-weight: 800;
-}
-
-.arabic {
-  font-family: 'Amiri', serif;
-  font-size: clamp(38px, 7vw, 66px);
-  color: var(--gold);
-  line-height: 1.6;
-  direction: rtl;
-}
-
-.hero p {
-  max-width: 650px;
-  color: #d4e2da;
-  font-size: 15px;
-  margin: 20px 0 30px;
-}
-
-.hero-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.btn {
-  display: inline-block;
-  padding: 12px 23px;
-  border-radius: 7px;
-  font-size: 13px;
-  font-weight: 700;
-  transition: .3s;
-}
-
-.btn-gold {
-  background: var(--gold);
-  color: #18362b;
-}
-
-.btn-outline {
-  border: 1px solid rgba(255,255,255,.4);
-  color: white;
-}
-
-.btn:hover {
-  transform: translateY(-3px);
-}
-
-/* SECTION */
-
-section {
-  padding: 75px 0;
-}
-
-.section-heading {
-  margin-bottom: 35px;
-}
-
-.section-heading .label {
-  color: var(--secondary);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-}
-
-.section-heading h2 {
-  font-size: clamp(25px, 4vw, 34px);
-  color: var(--primary);
-  line-height: 1.3;
-  margin: 8px 0;
-}
-
-.section-heading p {
-  color: var(--muted);
-  font-size: 14px;
-  max-width: 700px;
-}
-
-/* INTRO */
-
-.intro-grid {
-  display: grid;
-  grid-template-columns: 1.2fr .8fr;
-  gap: 30px;
-  align-items: stretch;
-}
-
-.card {
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 13px;
-  padding: 28px;
-  box-shadow: 0 5px 20px rgba(0,0,0,.025);
-}
-
-.card h3 {
-  color: var(--primary);
-  font-size: 17px;
-  margin-bottom: 12px;
-}
-
-.card p {
-  color: #68756e;
-  font-size: 13px;
-}
-
-.hadith {
-  background: var(--primary);
-  color: white;
-  border-radius: 13px;
-  padding: 30px;
-}
-
-.hadith h3 {
-  color: var(--gold);
-  font-size: 15px;
-  margin-bottom: 15px;
-}
-
-.hadith .arabic {
-  font-size: 27px;
-  text-align: center;
-  color: white;
-}
-
-.hadith p {
-  font-size: 13px;
-  color: #d9e7df;
-  margin-top: 15px;
-}
-
-/* EXAMPLES */
-
-.example-section {
-  background: #fff;
-}
-
-.group-title {
-  color: var(--primary);
-  font-size: 20px;
-  margin: 30px 0 20px;
-  padding-left: 13px;
-  border-left: 4px solid var(--gold);
-}
-
-.cards-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-}
-
-.example-card {
-  background: var(--cream);
-  padding: 23px;
-  border: 1px solid var(--border);
-  border-radius: 11px;
-  transition: .3s;
-}
-
-.example-card:hover {
-  transform: translateY(-5px);
-  border-color: var(--gold);
-  box-shadow: 0 10px 25px rgba(0,0,0,.05);
-}
-
-.example-icon {
-  width: 43px;
-  height: 43px;
-  background: #e5eee8;
-  border-radius: 10px;
-  display: grid;
-  place-items: center;
-  font-size: 21px;
-  margin-bottom: 13px;
-}
-
-.example-card h3 {
-  font-size: 15px;
-  color: var(--primary);
-  margin-bottom: 7px;
-}
-
-.example-card p {
-  font-size: 12px;
-  color: var(--muted);
-}
-
-/* DIFFERENCE */
-
-.comparison {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-}
-
-.comparison .card {
-  border-top: 4px solid var(--secondary);
-}
-
-.comparison .card:last-child {
-  border-top-color: var(--gold);
-}
-
-.comparison ul {
-  padding-left: 20px;
-  margin-top: 12px;
-  font-size: 13px;
-  color: var(--muted);
-}
-
-/* NOTE */
-
-.note {
-  background: #edf3ed;
-  border-left: 4px solid var(--secondary);
-  padding: 20px 24px;
-  border-radius: 8px;
-  margin-top: 25px;
-}
-
-.note strong {
-  color: var(--primary);
-  display: block;
-  margin-bottom: 5px;
-}
-
-.note p {
-  color: #586b60;
-  font-size: 13px;
-}
-
-/* CASE STUDY */
-
-.case-section {
-  background: #f0eee5;
-}
-
-.case-list {
-  display: grid;
-  gap: 14px;
-}
-
-.case-item {
-  display: flex;
-  gap: 17px;
-  padding: 20px;
-  background: white;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-}
-
-.case-number {
-  min-width: 35px;
-  height: 35px;
-  display: grid;
-  place-items: center;
-  background: var(--primary);
-  color: white;
-  border-radius: 50%;
-  font-weight: 700;
-  font-size: 13px;
-}
-
-.case-item h3 {
-  font-size: 14px;
-  color: var(--primary);
-  margin-bottom: 5px;
-}
-
-.case-item p {
-  font-size: 12px;
-  color: var(--muted);
-}
-
-/* CONCLUSION */
-
-.conclusion {
-  background: var(--primary);
-  color: white;
-  text-align: center;
-}
-
-.conclusion h2 {
-  font-size: 28px;
-  margin-bottom: 18px;
-}
-
-.conclusion .arabic {
-  font-size: 43px;
-}
-
-.conclusion p {
-  max-width: 720px;
-  margin: 15px auto 0;
-  color: #d5e4dc;
-  font-size: 14px;
-}
-
-/* REFERENCES */
-
-.references {
-  background: white;
-}
-
-.references ul {
-  padding-left: 20px;
-  color: var(--muted);
-  font-size: 13px;
-}
-
-/* FOOTER */
-
-footer {
-  background: #0d2922;
-  color: #c7d5cd;
-  padding: 28px 0;
-  text-align: center;
-  font-size: 12px;
-}
-
-footer strong {
-  color: var(--gold);
-}
-
-footer a:hover {
-  color: white;
-}
-
-/* RESPONSIVE */
-
-@media(max-width: 850px) {
-  .nav-links {
-    gap: 12px;
-  }
-
-  .nav-links a {
-    font-size: 10px;
-  }
-
-  .cards-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media(max-width: 650px) {
-  .navbar {
-    padding: 14px 0;
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .nav-links {
-    width: 100%;
-    overflow-x: auto;
-    padding-bottom: 5px;
-  }
-
-  .nav-links li {
-    flex-shrink: 0;
-  }
-
-  .hero {
-    padding: 70px 0;
-  }
-
-  .intro-grid,
-  .comparison {
-    grid-template-columns: 1fr;
-  }
-
-  .cards-grid {
-    grid-template-columns: 1fr;
-  }
-
-  section {
-    padding: 55px 0;
-  }
-
-  .card {
-    padding: 22px;
-  }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Materi Qawa'idul Fiqhiyah: Al-Umuru bi Maqashidiha.">
+  <title>Al-Umuru bi Maqashidiha | Qawa'idul Fiqhiyah</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
 <header>
@@ -540,21 +29,16 @@ footer a:hover {
 </header>
 
 <!-- HERO -->
-
 <section class="hero">
   <div class="container hero-content">
     <div class="eyebrow">Materi Pembelajaran • Hukum Islam</div>
-
     <div class="arabic">الْأُمُورُ بِمَقَاصِدِهَا</div>
-
     <h1>Al-Umūru bi<br>Maqāṣidihā</h1>
-
     <p>
       Segala perkara bergantung pada maksud dan tujuannya.
       Memahami kedudukan niat dalam ibadah kepada Allah SWT
       dan transaksi antarmanusia berdasarkan kaidah fikih.
     </p>
-
     <div class="hero-buttons">
       <a href="#pengertian" class="btn btn-gold">Mulai Belajar →</a>
       <a href="#diskusi" class="btn btn-outline">Tugas Diskusi</a>
@@ -563,7 +47,6 @@ footer a:hover {
 </section>
 
 <!-- PENGERTIAN -->
-
 <section id="pengertian">
   <div class="container">
     <div class="section-heading">
@@ -602,7 +85,6 @@ footer a:hover {
 </section>
 
 <!-- IBADAH -->
-
 <section class="example-section" id="ibadah">
   <div class="container">
     <div class="section-heading">
@@ -615,94 +97,64 @@ footer a:hover {
     </div>
 
     <div class="cards-grid">
-
       <div class="example-card">
         <div class="example-icon">🕌</div>
         <h3>Salat (الصلاة)</h3>
-        <p>
-          Niat membedakan salat Zuhur, Asar, Magrib,
-          dan jenis salat lainnya sebagai ibadah kepada Allah.
-        </p>
+        <p>Niat membedakan salat Zuhur, Asar, Magrib, dan jenis salat lainnya sebagai ibadah kepada Allah.</p>
       </div>
 
       <div class="example-card">
         <div class="example-icon">🌙</div>
         <h3>Puasa (الصوم)</h3>
-        <p>
-          Niat membedakan puasa Ramadan dari sekadar
-          menahan lapar untuk tujuan kesehatan atau diet.
-        </p>
+        <p>Niat membedakan puasa Ramadan dari sekadar menahan lapar untuk tujuan kesehatan atau diet.</p>
       </div>
 
       <div class="example-card">
         <div class="example-icon">🤲</div>
         <h3>Zakat (الزكاة)</h3>
-        <p>
-          Niat membedakan pemberian harta sebagai zakat,
-          sedekah, atau hadiah.
-        </p>
+        <p>Niat membedakan pemberian harta sebagai zakat, sedekah, atau hadiah.</p>
       </div>
 
       <div class="example-card">
         <div class="example-icon">🐑</div>
         <h3>Qurban (الأضحية)</h3>
-        <p>
-          Menyembelih hewan dengan niat ibadah qurban
-          untuk mendekatkan diri kepada Allah SWT.
-        </p>
+        <p>Menyembelih hewan dengan niat ibadah qurban untuk mendekatkan diri kepada Allah SWT.</p>
       </div>
 
       <div class="example-card">
         <div class="example-icon">👶</div>
         <h3>Aqiqah (العقيقة)</h3>
-        <p>
-          Menyembelih kambing sebagai ibadah aqiqah
-          atas kelahiran seorang anak.
-        </p>
+        <p>Menyembelih kambing sebagai ibadah aqiqah atas kelahiran seorang anak.</p>
       </div>
 
       <div class="example-card">
         <div class="example-icon">🕋</div>
         <h3>Haji dan Umrah</h3>
-        <p>
-          Niat menentukan pelaksanaan ibadah haji
-          atau umrah sebagai bentuk ketaatan kepada Allah.
-        </p>
+        <p>Niat menentukan pelaksanaan ibadah haji atau umrah sebagai bentuk ketaatan kepada Allah.</p>
       </div>
 
       <div class="example-card">
         <div class="example-icon">📖</div>
         <h3>Iktikaf</h3>
-        <p>
-          Berniat berdiam diri di masjid sebagai bentuk
-          ibadah dan mendekatkan diri kepada Allah.
-        </p>
+        <p>Berniat berdiam diri di masjid sebagai bentuk ibadah dan mendekatkan diri kepada Allah.</p>
       </div>
 
       <div class="example-card">
         <div class="example-icon">📿</div>
         <h3>Nazar</h3>
-        <p>
-          Niat dan komitmen untuk melaksanakan ibadah
-          yang telah dinazarkan sesuai ketentuan syariat.
-        </p>
+        <p>Niat dan komitmen untuk melaksanakan ibadah yang telah dinazarkan sesuai ketentuan syariat.</p>
       </div>
 
       <div class="example-card">
         <div class="example-icon">📚</div>
         <h3>Membaca Al-Qur'an</h3>
-        <p>
-          Membaca Al-Qur'an dengan tujuan ibadah,
-          mendapatkan pahala, dan mendekatkan diri kepada Allah.
-        </p>
+        <p>Membaca Al-Qur'an dengan tujuan ibadah, mendapatkan pahala, dan mendekatkan diri kepada Allah.</p>
       </div>
-
     </div>
   </div>
 </section>
 
 <!-- MUAMALAH -->
-
 <section id="muamalah">
   <div class="container">
     <div class="section-heading">
@@ -715,88 +167,59 @@ footer a:hover {
     </div>
 
     <div class="cards-grid">
-
       <div class="example-card">
         <div class="example-icon">💍</div>
         <h3>Akad Nikah (عقد النكاح)</h3>
-        <p>
-          Akad untuk membentuk ikatan perkawinan yang sah
-          menurut ketentuan syariat Islam.
-        </p>
+        <p>Akad untuk membentuk ikatan perkawinan yang sah menurut ketentuan syariat Islam.</p>
       </div>
 
       <div class="example-card">
         <div class="example-icon">🤝</div>
         <h3>Jual Beli (عقد البيع)</h3>
-        <p>
-          Akad pertukaran barang dengan harga berdasarkan
-          kesepakatan dan ketentuan syariat.
-        </p>
+        <p>Akad pertukaran barang dengan harga berdasarkan kesepakatan dan ketentuan syariat.</p>
       </div>
 
       <div class="example-card">
         <div class="example-icon">🏢</div>
         <h3>Syirkah (الشركة)</h3>
-        <p>
-          Akad kerja sama usaha antara dua orang atau lebih
-          untuk menjalankan kegiatan bisnis.
-        </p>
+        <p>Akad kerja sama usaha antara dua orang atau lebih untuk menjalankan kegiatan bisnis.</p>
       </div>
 
       <div class="example-card">
         <div class="example-icon">🔐</div>
         <h3>Wadi'ah (الوديعة)</h3>
-        <p>
-          Akad penitipan barang kepada pihak lain
-          untuk dijaga dan dikembalikan.
-        </p>
+        <p>Akad penitipan barang kepada pihak lain untuk dijaga dan dikembalikan.</p>
       </div>
 
       <div class="example-card">
         <div class="example-icon">🎁</div>
         <h3>Hibah (الهبة)</h3>
-        <p>
-          Pemberian harta secara sukarela kepada orang lain
-          tanpa imbalan sebagai transaksi jual beli.
-        </p>
+        <p>Pemberian harta secara sukarela kepada orang lain tanpa imbalan sebagai transaksi jual beli.</p>
       </div>
 
       <div class="example-card">
         <div class="example-icon">❤️</div>
         <h3>Sedekah (الصدقة)</h3>
-        <p>
-          Memberikan sebagian harta secara sukarela
-          dengan tujuan kebaikan dan mengharap pahala Allah.
-        </p>
+        <p>Memberikan sebagian harta secara sukarela dengan tujuan kebaikan dan mengharap pahala Allah.</p>
       </div>
 
       <div class="example-card">
         <div class="example-icon">🏠</div>
         <h3>Ijarah (الإجارة)</h3>
-        <p>
-          Akad untuk memperoleh manfaat suatu barang
-          atau jasa dengan imbalan tertentu.
-        </p>
+        <p>Akad untuk memperoleh manfaat suatu barang atau jasa dengan imbalan tertentu.</p>
       </div>
 
       <div class="example-card">
         <div class="example-icon">💰</div>
         <h3>Qardh (القرض)</h3>
-        <p>
-          Akad pinjaman yang mewajibkan penerima
-          mengembalikan pinjaman sesuai ketentuannya.
-        </p>
+        <p>Akad pinjaman yang mewajibkan penerima mengembalikan pinjaman sesuai ketentuannya.</p>
       </div>
 
       <div class="example-card">
         <div class="example-icon">📝</div>
         <h3>Wakalah (الوكالة)</h3>
-        <p>
-          Akad pemberian kuasa kepada orang lain
-          untuk melakukan suatu tindakan yang diwakilkan.
-        </p>
+        <p>Akad pemberian kuasa kepada orang lain untuk melakukan suatu tindakan yang diwakilkan.</p>
       </div>
-
     </div>
 
     <div class="note">
@@ -812,16 +235,12 @@ footer a:hover {
 </section>
 
 <!-- PERBANDINGAN -->
-
 <section id="perbandingan" class="example-section">
   <div class="container">
     <div class="section-heading">
       <div class="label">04 • Analisis</div>
       <h2>Perbedaan Niat dalam Ibadah dan Muamalah</h2>
-      <p>
-        Dua bidang penerapan kaidah yang memiliki
-        karakteristik dan tujuan berbeda.
-      </p>
+      <p>Dua bidang penerapan kaidah yang memiliki karakteristik dan tujuan berbeda.</p>
     </div>
 
     <div class="comparison">
@@ -850,31 +269,21 @@ footer a:hover {
   </div>
 </section>
 
-<!-- STUDI KASUS -->
-
+<!-- DISKUSI -->
 <section class="case-section" id="diskusi">
   <div class="container">
     <div class="section-heading">
       <div class="label">05 • Pembelajaran Aktif</div>
       <h2>Studi Kasus dan Diskusi</h2>
-      <p>
-        Analisis persoalan berikut berdasarkan kaidah
-        Al-Umūru bi Maqāṣidihā.
-      </p>
+      <p>Analisis persoalan berikut berdasarkan kaidah Al-Umūru bi Maqāṣidihā.</p>
     </div>
 
     <div class="case-list">
-
       <div class="case-item">
         <div class="case-number">1</div>
         <div>
           <h3>Zakat dan Sedekah</h3>
-          <p>
-            Ahmad memberikan uang Rp500.000 kepada fakir miskin
-            dengan niat zakat mal. Hasan memberikan jumlah yang
-            sama dengan niat sedekah. Apakah keduanya memiliki
-            kedudukan yang sama?
-          </p>
+          <p>Ahmad memberikan uang Rp500.000 kepada fakir miskin dengan niat zakat mal. Hasan memberikan jumlah yang sama dengan niat sedekah. Apakah keduanya memiliki kedudukan yang sama?</p>
         </div>
       </div>
 
@@ -882,11 +291,7 @@ footer a:hover {
         <div class="case-number">2</div>
         <div>
           <h3>Hibah dan Wadi'ah</h3>
-          <p>
-            Ali memberikan sepeda motor kepada temannya.
-            Namun, motor tersebut hanya dititipkan dan harus
-            dikembalikan. Termasuk akad apakah transaksi tersebut?
-          </p>
+          <p>Ali memberikan sepeda motor kepada temannya. Namun, motor tersebut hanya dititipkan dan harus dikembalikan. Termasuk akad apakah transaksi tersebut?</p>
         </div>
       </div>
 
@@ -894,11 +299,7 @@ footer a:hover {
         <div class="case-number">3</div>
         <div>
           <h3>Qurban dan Konsumsi</h3>
-          <p>
-            Seseorang menyembelih kambing untuk ibadah qurban,
-            sementara orang lain menyembelih kambing hanya
-            untuk konsumsi keluarga. Apa perbedaannya?
-          </p>
+          <p>Seseorang menyembelih kambing untuk ibadah qurban, sementara orang lain menyembelih kambing hanya untuk konsumsi keluarga. Apa perbedaannya?</p>
         </div>
       </div>
 
@@ -906,14 +307,9 @@ footer a:hover {
         <div class="case-number">4</div>
         <div>
           <h3>Kerja Sama Usaha</h3>
-          <p>
-            Dua orang bekerja sama membuka usaha. Keduanya
-            sepakat mengenai modal dan pembagian keuntungan.
-            Termasuk akad apakah kerja sama tersebut?
-          </p>
+          <p>Dua orang bekerja sama membuka usaha. Keduanya sepakat mengenai modal dan pembagian keuntungan. Termasuk akad apakah kerja sama tersebut?</p>
         </div>
       </div>
-
     </div>
 
     <div class="note">
@@ -930,7 +326,6 @@ footer a:hover {
 </section>
 
 <!-- KESIMPULAN -->
-
 <section class="conclusion">
   <div class="container">
     <div class="eyebrow">Kesimpulan Pembelajaran</div>
@@ -948,14 +343,12 @@ footer a:hover {
 </section>
 
 <!-- REFERENSI -->
-
 <section class="references">
   <div class="container">
     <div class="section-heading">
       <div class="label">06 • Referensi</div>
       <h2>Sumber Pembelajaran</h2>
     </div>
-
     <ul>
       <li>Al-Qur'an dan Hadis tentang niat.</li>
       <li>Shahih al-Bukhari dan Shahih Muslim.</li>
