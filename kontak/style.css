@@ -1,0 +1,308 @@
+
+/* =========================================
+   STYLE.CSS
+   WEBSITE DHOQI DOFIRI
+   HALAMAN KONTAK
+   ========================================= */
+
+/* GOOGLE FONT
+   Inter dan Space Grotesk dipanggil dari HTML
+*/
+
+/* =========================================
+   1. ROOT VARIABLES
+   ========================================= */
+
+:root {
+    --dhoqi-green: #198754;
+    --dhoqi-green-dark: #14532d;
+    --dhoqi-green-medium: #166534;
+    --dhoqi-green-light: #f1faf4;
+
+    --dhoqi-white: #ffffff;
+    --dhoqi-text: #183324;
+    --dhoqi-muted: #64786a;
+
+    --dhoqi-border: rgba(20, 83, 45, .12);
+
+    --dhoqi-radius: 16px;
+    --dhoqi-shadow: 0 20px 60px rgba(20, 83, 45, .07);
+}
+
+
+/* =========================================
+   2. GLOBAL STYLE
+   ========================================= */
+
+html {
+    scroll-behavior: smooth;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Inter", sans-serif;
+    color: var(--dhoqi-text);
+    background: var(--dhoqi-white);
+    line-height: 1.7;
+    overflow-x: hidden;
+
+    -webkit-font-smoothing: antialiased;
+}
+
+body,
+button,
+input,
+textarea,
+select,
+a {
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+    color: var(--dhoqi-white);
+    background: var(--dhoqi-green);
+}
+
+
+/* =========================================
+   3. BACKGROUND GRID
+   ========================================= */
+
+.background-grid {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+
+    pointer-events: none;
+    opacity: .34;
+
+    background-image:
+        linear-gradient(
+            rgba(25, 135, 84, .035) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(25, 135, 84, .035) 1px,
+            transparent 1px
+        );
+
+    background-size: 42px 42px;
+}
+
+
+/* =========================================
+   4. NAVBAR
+   ========================================= */
+
+.dhoqi-navbar {
+    padding-top: 14px;
+    padding-bottom: 14px;
+
+    background-color: var(--dhoqi-green) !important;
+
+    box-shadow: 0 4px 18px rgba(0, 0, 0, .08);
+
+    z-index: 1030;
+}
+
+.dhoqi-navbar .navbar-brand {
+    color: var(--dhoqi-white);
+
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+
+    letter-spacing: .2px;
+
+    transition: .25s ease;
+}
+
+.dhoqi-navbar .navbar-brand:hover {
+    color: var(--dhoqi-white);
+    opacity: .85;
+}
+
+.dhoqi-navbar .navbar-nav {
+    gap: 5px;
+}
+
+.dhoqi-navbar .nav-link {
+    position: relative;
+
+    margin-left: 8px;
+    padding: 9px 12px !important;
+
+    color: rgba(255, 255, 255, .85) !important;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: color .25s ease,
+                transform .25s ease;
+}
+
+.dhoqi-navbar .nav-link:hover {
+    color: var(--dhoqi-white) !important;
+    transform: translateY(-2px);
+}
+
+.dhoqi-navbar .nav-link.active {
+    color: var(--dhoqi-white) !important;
+    font-weight: 800;
+}
+
+.dhoqi-navbar .nav-link.active::after {
+    content: "";
+
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 3px;
+
+    height: 2px;
+
+    border-radius: 10px;
+    background: var(--dhoqi-white);
+}
+
+.dhoqi-navbar .navbar-toggler {
+    border-color: rgba(255, 255, 255, .35);
+    box-shadow: none;
+}
+
+.dhoqi-navbar .navbar-toggler:focus {
+    box-shadow: 0 0 0 .2rem rgba(255, 255, 255, .18);
+}
+
+
+/* =========================================
+   5. FOOTER WAVE
+   ========================================= */
+
+.footer-wave {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    margin-bottom: -1px;
+}
+
+
+/* =========================================
+   6. FOOTER
+   ========================================= */
+
+.dhoqi-footer {
+    padding: 20px;
+
+    color: var(--dhoqi-white);
+    background-color: var(--dhoqi-green) !important;
+
+    text-align: center;
+}
+
+.dhoqi-footer p {
+    margin: 0;
+
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .2px;
+}
+
+.dhoqi-footer i {
+    margin-left: 5px;
+}
+
+
+/* =========================================
+   7. RESPONSIVE TABLET
+   ========================================= */
+
+@media (max-width: 991px) {
+
+    .dhoqi-navbar .navbar-nav {
+        gap: 0;
+        padding-top: 12px;
+    }
+
+    .dhoqi-navbar .nav-link {
+        margin-left: 0;
+        padding: 10px 0 !important;
+    }
+
+    .dhoqi-navbar .nav-link.active::after {
+        left: 0;
+        right: auto;
+        bottom: 5px;
+        width: 28px;
+    }
+
+}
+
+
+/* =========================================
+   8. RESPONSIVE MOBILE
+   ========================================= */
+
+@media (max-width: 576px) {
+
+    .dhoqi-navbar {
+        padding-top: 11px;
+        padding-bottom: 11px;
+    }
+
+    .dhoqi-navbar .navbar-brand {
+        font-size: 17px;
+    }
+
+    .dhoqi-footer {
+        padding: 18px 15px;
+    }
+
+    .dhoqi-footer p {
+        font-size: 12px;
+    }
+
+}
+
+
+/* =========================================
+   9. REDUCED MOTION
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+
+}
