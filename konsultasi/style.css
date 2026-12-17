@@ -1,0 +1,236 @@
+
+/* =========================================
+   DOHQI DOFIRI
+   MAIN STYLESHEET
+   Compatible: konsultasi.html + Bootstrap 5
+   ========================================= */
+
+/* GOOGLE FONT */
+body {
+    font-family: "Inter", sans-serif;
+    color: #183324;
+    background: #ffffff;
+    line-height: 1.7;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+button,
+a {
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+::selection {
+    color: #ffffff;
+    background: #14532d;
+}
+
+/* =========================================
+   COLOR VARIABLES
+   ========================================= */
+
+:root {
+    --dhoqi-green: #198754;
+    --dhoqi-dark: #14532d;
+    --dhoqi-dark-2: #166534;
+    --dhoqi-light: #f1faf4;
+    --dhoqi-white: #ffffff;
+    --dhoqi-text: #183324;
+    --dhoqi-muted: #64786a;
+    --dhoqi-border: rgba(20, 83, 45, .12);
+    --dhoqi-radius: 22px;
+    --dhoqi-shadow: 0 24px 70px rgba(20, 83, 45, .10);
+}
+
+/* =========================================
+   BACKGROUND GRID
+   ========================================= */
+
+.background-grid {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    opacity: .34;
+
+    background-image:
+        linear-gradient(
+            rgba(25, 135, 84, .035) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(25, 135, 84, .035) 1px,
+            transparent 1px
+        );
+
+    background-size: 42px 42px;
+}
+
+/* =========================================
+   NAVBAR
+   ========================================= */
+
+.dhoqi-navbar {
+    padding-top: 14px;
+    padding-bottom: 14px;
+    z-index: 1030;
+    background-color: var(--dhoqi-green) !important;
+    box-shadow: 0 4px 18px rgba(20, 83, 45, .10);
+}
+
+.dhoqi-navbar .navbar-brand {
+    color: #ffffff;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: .2px;
+    transition: opacity .25s ease;
+}
+
+.dhoqi-navbar .navbar-brand:hover {
+    color: #ffffff;
+    opacity: .85;
+}
+
+.dhoqi-navbar .nav-link {
+    position: relative;
+    margin-left: 10px;
+    padding: 8px 12px !important;
+    color: rgba(255, 255, 255, .85) !important;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .3s ease;
+}
+
+.dhoqi-navbar .nav-link:hover,
+.dhoqi-navbar .nav-link.active {
+    color: #ffffff !important;
+}
+
+.dhoqi-navbar .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 12px;
+    bottom: 3px;
+    width: 0;
+    height: 2px;
+    border-radius: 5px;
+    background: #ffffff;
+    transition: width .3s ease;
+}
+
+.dhoqi-navbar .nav-link:hover::after,
+.dhoqi-navbar .nav-link.active::after {
+    width: calc(100% - 24px);
+}
+
+.dhoqi-navbar .navbar-toggler {
+    border-color: rgba(255, 255, 255, .4);
+    box-shadow: none;
+}
+
+.dhoqi-navbar .navbar-toggler:focus {
+    box-shadow: 0 0 0 .2rem rgba(255, 255, 255, .2);
+}
+
+/* =========================================
+   FOOTER WAVE
+   ========================================= */
+
+.footer-wave {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: -1px;
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
+
+.dhoqi-footer {
+    padding: 20px;
+    color: #ffffff;
+    background-color: var(--dhoqi-green) !important;
+    text-align: center;
+}
+
+.dhoqi-footer p {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: .3px;
+}
+
+.dhoqi-footer i {
+    margin-left: 5px;
+}
+
+/* =========================================
+   RESPONSIVE NAVBAR
+   ========================================= */
+
+@media (max-width: 991px) {
+
+    .dhoqi-navbar .navbar-collapse {
+        padding-top: 12px;
+    }
+
+    .dhoqi-navbar .nav-link {
+        margin-left: 0;
+        padding: 10px 5px !important;
+    }
+
+    .dhoqi-navbar .nav-link::after {
+        display: none;
+    }
+}
+
+/* =========================================
+   RESPONSIVE MOBILE
+   ========================================= */
+
+@media (max-width: 576px) {
+
+    .dhoqi-navbar {
+        padding-top: 11px;
+        padding-bottom: 11px;
+    }
+
+    .dhoqi-navbar .navbar-brand {
+        font-size: 18px;
+    }
+
+    .dhoqi-footer {
+        padding: 18px 15px;
+    }
+
+    .dhoqi-footer p {
+        font-size: 12px;
+    }
+
+}
+
+/* =========================================
+   SMOOTH SCROLL
+   ========================================= */
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* =========================================
+   END OF STYLESHEET
+   ========================================= */
