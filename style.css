@@ -30,10 +30,24 @@ nav a:hover{color:var(--gold)}
 .box{display:flex;flex-direction:column;align-items:center;padding:26px 20px;background:var(--card);border:1px solid var(--line);border-radius:18px}
 .box:hover{transform:translateY(-6px);border-color:var(--teal);box-shadow:0 14px 30px #0006}
 .box i{font-size:1.6rem;color:var(--teal)}
-.box b{margin-top:auto;padding-top:14px;color:var(--teal);font-weight:600}
-.ring{display:grid;place-items:center;width:120px;height:120px;margin-bottom:14px;background:#fff;border-radius:50%;box-shadow:0 0 0 5px var(--card),0 0 0 6px var(--gold);transition:.4s}
-.ring img{width:80px;height:80px;object-fit:contain}
-.box:hover .ring{transform:scale(1.06);box-shadow:0 0 0 5px var(--card),0 0 0 7px var(--teal),0 0 25px #3fbfa455}
+
+/* 3 PILAR */
+.toska{--c:#1fd1c1}
+.merah{--c:#e5383f}
+.hijau{--c:#35b45f}
+.ring{display:block;margin:8px 0 20px}
+.ring img{display:block;width:108px;height:108px;padding:13px;object-fit:contain;background:#fff;border-radius:50%;box-shadow:0 0 0 5px var(--card),0 0 0 9px var(--c);transition:.4s}
+.pillars p{margin-bottom:18px}
+.pillars .box:hover{border-color:var(--c)}
+.pillars .box:hover img{transform:scale(1.06);box-shadow:0 0 0 5px var(--card),0 0 0 9px var(--c),0 0 28px var(--c)}
+
+/* TOMBOL KUNJUNGI */
+.pillars .box b{position:relative;overflow:hidden;isolation:isolate;margin-top:auto;padding:9px 26px;border:1.5px solid var(--c);border-radius:30px;color:var(--c);font-size:.85rem;transition:color .3s,translate .3s,box-shadow .3s}
+.pillars .box b::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--c);transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
+.pillars .box b::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(90deg,transparent,#fff7,transparent);transform:skewX(-20deg);animation:kilau 3s ease-in-out infinite}
+.pillars .box b:hover,.pillars .box:focus-visible b,.pillars .box:active b{color:#08151d;translate:0 -3px;box-shadow:0 8px 22px var(--c)}
+.pillars .box.merah b:hover,.pillars .box.merah:focus-visible b,.pillars .box.merah:active b{color:#fff}
+.pillars .box b:hover::before,.pillars .box:focus-visible b::before,.pillars .box:active b::before{transform:scaleX(1)}
 
 footer{background:#08151d;border-top:1px solid var(--line);padding:48px 16px 96px}
 .foot{display:grid;grid-template-columns:1.2fr .7fr 1.3fr;gap:30px;width:min(1040px,100%);margin:auto}
@@ -51,6 +65,7 @@ iframe{width:100%;height:170px;border:0;border-radius:14px}
 
 .reveal{opacity:0;translate:0 24px;transition:opacity .7s,translate .7s,transform .3s,box-shadow .3s,border-color .3s}
 .reveal.show{opacity:1;translate:0 0}
+@keyframes kilau{0%{left:-60%}50%,100%{left:130%}}
 
 @media(max-width:760px){.pillars,.foot{grid-template-columns:1fr}.pillars{max-width:380px;margin:auto}.foot{text-align:center}.links{align-items:center}iframe{align-self:stretch}}
 @media(max-width:600px){
@@ -58,3 +73,4 @@ iframe{width:100%;height:170px;border:0;border-radius:14px}
   nav{display:none;width:100%;flex-direction:column;gap:10px;padding:10px 0}
   nav.open{display:flex}
 }
+@media(prefers-reduced-motion:reduce){.pillars .box b::after{display:none}}
