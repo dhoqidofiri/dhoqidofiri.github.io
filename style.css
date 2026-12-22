@@ -234,8 +234,8 @@ nav a:focus-visible::after {
   position: relative;
   display: grid;
   place-items: center;
-  min-height: clamp(560px, 86vh, 780px);
-  padding: 124px 20px 88px;
+  min-height: clamp(600px, 94vh, 840px);
+  padding: 112px 20px 72px;
   text-align: center;
   overflow: hidden;
   background:
