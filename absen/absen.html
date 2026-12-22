@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aplikasi Absen Sederhana</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    .status-hadir {
+      background-color: color-mix(in srgb, var(--success) 14%, transparent);
+      color: var(--success);
+      border-color: color-mix(in srgb, var(--success) 30%, transparent);
+    }
+    .status-izin {
+      background-color: color-mix(in srgb, var(--primary) 14%, transparent);
+      color: var(--primary);
+      border-color: color-mix(in srgb, var(--primary) 30%, transparent);
+    }
+    .status-sakit {
+      background-color: color-mix(in srgb, var(--warning) 14%, transparent);
+      color: var(--warning);
+      border-color: color-mix(in srgb, var(--warning) 30%, transparent);
+    }
+    .status-alpa {
+      background-color: color-mix(in srgb, var(--error) 14%, transparent);
+      color: var(--error);
+      border-color: color-mix(in srgb, var(--error) 30%, transparent);
+    }
+    .radio-pill input:checked + span {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .tab-btn[aria-selected="true"] {
+      background-color: var(--card);
+      color: var(--foreground);
+      border-color: var(--border);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    }
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .toast-enter {
+      animation: fadeSlideIn 0.2s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5 sm:py-7 space-y-5">
+
+    <!-- Header -->
+    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-[var(--border)]">
+      <div class="min-w-0 space-y-1">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 11l3 3L22 4" />
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-lg sm:text-xl font-semibold tracking-tight text-[var(--foreground)]">Aplikasi Absen Sederhana</h1>
+            <p id="live-date-label" class="text-xs text-[var(--muted-foreground)]">Memuat tanggal...</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5">
+        <div class="px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-[var(--muted-foreground)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <polyline points="12 6 12 12 16 14" />
+          </svg>
+          <span id="live-clock" class="text-sm font-mono font-medium tabular-nums text-[var(--foreground)]">00:00:00</span>
+        </div>
+
+        <label class="flex items-center gap-1.5 bg-[var(--card)] border border-[var(--border)] rounded-lg px-2.5 py-1.5 text-xs">
+          <span class="text-[var(--muted-foreground)]">Tanggal:</span>
+          <input id="date-picker" type="date" class="bg-transparent text-[var(--foreground)] text-xs font-medium focus:outline-none cursor-pointer" />
+        </label>
+
+        <button id="btn-export-csv" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 transition cursor-pointer">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          Ekspor CSV
+        </button>
+      </div>
+    </header>
+
+    <!-- Ringkasan Statistik -->
+    <section aria-label="Ringkasan Kehadiran" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 flex items-center justify-between">
+        <div>
+          <p class="text-xs text-[var(--muted-foreground)]">Hadir</p>
+          <p id="stat-hadir" class="text-xl font-semibold tabular-nums mt-0.5 text-[var(--success)]">0</p>
+        </div>
+        <span class="text-xs font-medium px-2 py-1 rounded-md status-hadir border" id="pct-hadir">0%</span>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 flex items-center justify-between">
+        <div>
+          <p class="text-xs text-[var(--muted-foreground)]">Izin</p>
+          <p id="stat-izin" class="text-xl font-semibold tabular-nums mt-0.5 text-[var(--primary)]">0</p>
+        </div>
+        <span class="text-xs font-medium px-2 py-1 rounded-md status-izin border" id="pct-izin">0%</span>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 flex items-center justify-between">
+        <div>
+          <p class="text-xs text-[var(--muted-foreground)]">Sakit</p>
+          <p id="stat-sakit" class="text-xl font-semibold tabular-nums mt-0.5 text-[var(--warning)]">0</p>
+        </div>
+        <span class="text-xs font-medium px-2 py-1 rounded-md status-sakit border" id="pct-sakit">0%</span>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 flex items-center justify-between">
+        <div>
+          <p class="text-xs text-[var(--muted-foreground)]">Alpa</p>
+          <p id="stat-alpa" class="text-xl font-semibold tabular-nums mt-0.5 text-[var(--error)]">0</p>
+        </div>
+        <span class="text-xs font-medium px-2 py-1 rounded-md status-alpa border" id="pct-alpa">0%</span>
+      </div>
+    </section>
+
+    <!-- Layout Utama: Form Input + Daftar -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+      <!-- Form Catat Absensi -->
+      <section class="lg:col-span-4 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 id="form-title" class="text-sm font-semibold text-[var(--foreground)]">Catat Kehadiran</h2>
+          <button id="btn-cancel-edit" type="button" class="hidden text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] underline cursor-pointer">Batal ubah</button>
+        </div>
+
+        <form id="attendance-form" class="space-y-3.5">
+          <input type="hidden" id="edit-record-id" value="" />
+
+          <div class="space-y-1.5">
+            <label for="input-name" class="block text-xs font-medium text-[var(--foreground)]">Nama Lengkap <span class="text-[var(--error)]">*</span></label>
+            <input
+              id="input-name"
+              type="text"
+              list="member-suggestions"
+              required
+              placeholder="Contoh: Budi Santoso"
+              class="w-full px-3 py-2 text-sm rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]"
+            />
+            <datalist id="member-suggestions"></datalist>
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="input-role" class="block text-xs font-medium text-[var(--foreground)]">Divisi / Kelas <span class="text-[var(--muted-foreground)] font-normal">(opsional)</span></label>
+            <input
+              id="input-role"
+              type="text"
+              placeholder="Contoh: Operasional / XII-A"
+              class="w-full px-3 py-2 text-sm rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]"
+            />
+          </div>
+
+          <div class="space-y-1.5">
+            <span class="block text-xs font-medium text-[var(--foreground)]">Status Kehadiran</span>
+            <div class="grid grid-cols-4 gap-1.5">
+              <label class="radio-pill cursor-pointer">
+                <input type="radio" name="status" value="Hadir" class="sr-only" checked />
+                <span class="block text-center py-2 px-1 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] transition">Hadir</span>
+              </label>
+              <label class="radio-pill cursor-pointer">
+                <input type="radio" name="status" value="Izin" class="sr-only" />
+                <span class="block text-center py-2 px-1 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] transition">Izin</span>
+              </label>
+              <label class="radio-pill cursor-pointer">
+                <input type="radio" name="status" value="Sakit" class="sr-only" />
+                <span class="block text-center py-2 px-1 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] transition">Sakit</span>
+              </label>
+              <label class="radio-pill cursor-pointer">
+                <input type="radio" name="status" value="Alpa" class="sr-only" />
+                <span class="block text-center py-2 px-1 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] transition">Alpa</span>
+              </label>
+            </div>
+          </div>
+
+          <div id="time-fields" class="grid grid-cols-2 gap-2.5">
+            <div class="space-y-1">
+              <label for="input-checkin" class="block text-xs font-medium text-[var(--muted-foreground)]">Jam Masuk</label>
+              <input
+                id="input-checkin"
+                type="time"
+                class="w-full px-2.5 py-1.5 text-xs rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]"
+              />
+            </div>
+            <div class="space-y-1">
+              <label for="input-checkout" class="block text-xs font-medium text-[var(--muted-foreground)]">Jam Pulang</label>
+              <input
+                id="input-checkout"
+                type="time"
+                class="w-full px-2.5 py-1.5 text-xs rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]"
+              />
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="input-note" class="block text-xs font-medium text-[var(--foreground)]">Catatan <span class="text-[var(--muted-foreground)] font-normal">(opsional)</span></label>
+            <input
+              id="input-note"
+              type="text"
+              placeholder="Contoh: WFO, Terlambat 10 mnt, Urusan keluarga"
+              class="w-full px-3 py-2 text-sm rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]"
+            />
+          </div>
+
+          <button id="btn-submit" type="submit" class="w-full py-2.5 px-4 rounded-lg text-sm font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-95 active:scale-[0.99] transition cursor-pointer">
+            Simpan Absensi
+          </button>
+        </form>
+      </section>
+
+      <!-- Panel Daftar & Rekap -->
+      <section class="lg:col-span-8 space-y-4 min-w-0">
+
+        <!-- Tab Switcher & Controls -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div role="tablist" class="inline-flex p-1 rounded-lg bg-[var(--content)] border border-[var(--border)] self-start">
+            <button id="tab-attendance" role="tab" aria-selected="true" type="button" class="tab-btn px-3 py-1.5 rounded-md text-xs font-medium border border-transparent text-[var(--muted-foreground)] transition cursor-pointer">
+              Daftar Kehadiran
+            </button>
+            <button id="tab-members" role="tab" aria-selected="false" type="button" class="tab-btn px-3 py-1.5 rounded-md text-xs font-medium border border-transparent text-[var(--muted-foreground)] transition cursor-pointer">
+              Anggota & Rekap
+            </button>
+          </div>
+
+          <div id="attendance-filters" class="flex flex-wrap items-center gap-2">
+            <div class="relative flex-1 sm:flex-initial min-w-[160px]">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-[var(--muted-foreground)] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input
+                id="search-input"
+                type="search"
+                placeholder="Cari nama / divisi..."
+                class="w-full sm:w-44 pl-8 pr-2.5 py-1.5 text-xs rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]"
+              />
+            </div>
+
+            <select id="filter-status" class="px-2.5 py-1.5 text-xs rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)] cursor-pointer">
+              <option value="Semua">Semua Status</option>
+              <option value="Hadir">Hadir</option>
+              <option value="Izin">Izin</option>
+              <option value="Sakit">Sakit</option>
+              <option value="Alpa">Alpa</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- View 1: Daftar Kehadiran -->
+        <div id="panel-attendance" class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+          <div class="px-4 py-3 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-semibold text-[var(--foreground)]">Catatan Tanggal <span id="selected-date-text" class="font-medium text-[var(--primary)]"></span></h2>
+              <p id="record-count-text" class="text-xs text-[var(--muted-foreground)]">0 entri</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="btn-mark-all-present" type="button" class="text-xs px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:opacity-85 transition cursor-pointer">
+                Absen Hadir Anggota Belum Tercatat
+              </button>
+            </div>
+          </div>
+
+          <!-- Desktop Table -->
+          <div class="hidden sm:block overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-xs text-[var(--muted-foreground)] bg-[var(--content)]">
+                  <th class="py-2.5 px-4 font-medium">Nama</th>
+                  <th class="py-2.5 px-3 font-medium">Status</th>
+                  <th class="py-2.5 px-3 font-medium">Masuk</th>
+                  <th class="py-2.5 px-3 font-medium">Pulang</th>
+                  <th class="py-2.5 px-3 font-medium">Catatan</th>
+                  <th class="py-2.5 px-4 font-medium text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="attendance-table-body" class="divide-y divide-[var(--border)] text-sm"></tbody>
+            </table>
+          </div>
+
+          <!-- Mobile Card List -->
+          <div id="attendance-mobile-list" class="sm:hidden divide-y divide-[var(--border)]"></div>
+
+          <!-- Empty State -->
+          <div id="attendance-empty" class="hidden py-10 px-4 text-center space-y-2">
+            <p class="text-sm font-medium text-[var(--foreground)]">Belum ada data absensi</p>
+            <p class="text-xs text-[var(--muted-foreground)]">Isi formulir di samping untuk mencatat kehadiran pada tanggal ini.</p>
+          </div>
+        </div>
+
+        <!-- View 2: Anggota & Rekap -->
+        <div id="panel-members" class="hidden space-y-4">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+            <h2 class="text-sm font-semibold text-[var(--foreground)]">Tambah Anggota Baru</h2>
+            <form id="member-form" class="flex flex-col sm:flex-row gap-2">
+              <input
+                id="new-member-name"
+                type="text"
+                required
+                placeholder="Nama anggota..."
+                class="flex-1 px-3 py-1.5 text-sm rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]"
+              />
+              <input
+                id="new-member-role"
+                type="text"
+                placeholder="Divisi / Kelas (opsional)"
+                class="sm:w-44 px-3 py-1.5 text-sm rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]"
+              />
+              <button type="submit" class="px-4 py-1.5 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-95 transition cursor-pointer shrink-0">
+                Tambah
+              </button>
+            </form>
+          </div>
+
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+            <div class="px-4 py-3 border-b border-[var(--border)] flex items-center justify-between">
+              <div>
+                <h2 class="text-sm font-semibold text-[var(--foreground)]">Rekap Keseluruhan per Anggota</h2>
+                <p class="text-xs text-[var(--muted-foreground)]">Klik "Hadir Hari Ini" untuk absen cepat 1 klik</p>
+              </div>
+              <span id="member-count-text" class="text-xs text-[var(--muted-foreground)]">0 anggota</span>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-[var(--border)] text-xs text-[var(--muted-foreground)] bg-[var(--content)]">
+                    <th class="py-2.5 px-4 font-medium">Nama</th>
+                    <th class="py-2.5 px-2.5 font-medium text-center">Hadir</th>
+                    <th class="py-2.5 px-2.5 font-medium text-center">Izin</th>
+                    <th class="py-2.5 px-2.5 font-medium text-center">Sakit</th>
+                    <th class="py-2.5 px-2.5 font-medium text-center">Alpa</th>
+                    <th class="py-2.5 px-4 font-medium text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="members-table-body" class="divide-y divide-[var(--border)] text-sm"></tbody>
+              </table>
+            </div>
+            <div id="members-empty" class="hidden py-8 px-4 text-center text-xs text-[var(--muted-foreground)]">
+              Belum ada anggota terdaftar. Anggota juga otomatis ditambahkan saat Anda mencatat absen.
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer Aksi Data -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs text-[var(--muted-foreground)]">
+          <span>Data tersimpan otomatis di browser (localStorage).</span>
+          <div id="reset-controls" class="flex items-center gap-3">
+            <button id="btn-load-demo" type="button" class="hover:text-[var(--foreground)] underline cursor-pointer">Muat Data Contoh</button>
+            <button id="btn-ask-clear" type="button" class="text-[var(--error)] hover:underline cursor-pointer">Hapus Semua Data</button>
+          </div>
+          <div id="confirm-clear-bar" class="hidden flex items-center gap-2 bg-[var(--card)] border border-[var(--border)] px-3 py-1.5 rounded-lg">
+            <span class="text-[var(--foreground)] font-medium">Hapus semua riwayat?</span>
+            <button id="btn-confirm-clear" type="button" class="px-2 py-0.5 rounded bg-[var(--error)] text-white font-medium cursor-pointer">Ya, Hapus</button>
+            <button id="btn-cancel-clear" type="button" class="px-2 py-0.5 rounded border border-[var(--border)] text-[var(--foreground)] cursor-pointer">Batal</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 space-y-2 pointer-events-none"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY_RECORDS = 'absen_sederhana_records_v1';
+      const STORAGE_KEY_MEMBERS = 'absen_sederhana_members_v1';
+
+      const HARI = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+      const BULAN = [
+        'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+        'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+      ];
+
+      function getTodayISO() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const d = String(now.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function getCurrentTimeHHMM() {
+        const now = new Date();
+        return `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      }
+
+      function formatIndoDate(isoDate) {
+        if (!isoDate) return '';
+        const parts = isoDate.split('-').map(Number);
+        const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+        return `${HARI[dt.getDay()]}, ${dt.getDate()} ${BULAN[dt.getMonth()]} ${dt.getFullYear()}`;
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function uid() {
+        return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+      }
+
+      // State
+      let selectedDate = getTodayISO();
+      let activeTab = 'attendance';
+      let records = [];
+      let members = [];
+
+      function createSeedData() {
+        const today = getTodayISO();
+        const seedMembers = [
+          { id: uid(), name: 'Budi Santoso', role: 'Operasional' },
+          { id: uid(), name: 'Siti Aminah', role: 'Keuangan' },
+          { id: uid(), name: 'Rizky Pratama', role: 'Teknologi' },
+          { id: uid(), name: 'Dewi Lestari', role: 'Pemasaran' },
+          { id: uid(), name: 'Andi Wijaya', role: 'Logistik' }
+        ];
+        const seedRecords = [
+          { id: uid(), date: today, name: 'Budi Santoso', role: 'Operasional', status: 'Hadir', checkIn: '08:02', checkOut: '', note: 'WFO' },
+          { id: uid(), date: today, name: 'Siti Aminah', role: 'Keuangan', status: 'Hadir', checkIn: '07:55', checkOut: '17:05', note: 'Tepat waktu' },
+          { id: uid(), date: today, name: 'Rizky Pratama', role: 'Teknologi', status: 'Izin', checkIn: '', checkOut: '', note: 'Urusan keluarga' },
+          { id: uid(), date: today, name: 'Dewi Lestari', role: 'Pemasaran', status: 'Sakit', checkIn: '', checkOut: '', note: 'Demam, istirahat di rumah' }
+        ];
+        return { seedMembers, seedRecords };
+      }
+
+      function loadState() {
+        try {
+          const rawRecords = localStorage.getItem(STORAGE_KEY_RECORDS);
+          const rawMembers = localStorage.getItem(STORAGE_KEY_MEMBERS);
+          if (rawRecords === null && rawMembers === null) {
+            const { seedMembers, seedRecords } = createSeedData();
+            members = seedMembers;
+            records = seedRecords;
+            saveState();
+          } else {
+            records = rawRecords ? JSON.parse(rawRecords) : [];
+            members = rawMembers ? JSON.parse(rawMembers) : [];
+          }
+        } catch (e) {
+          records = [];
+          members = [];
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY_RECORDS, JSON.stringify(records));
+          localStorage.setItem(STORAGE_KEY_MEMBERS, JSON.stringify(members));
+        } catch (e) {
+          // Ignore storage quota errors
+        }
+      }
+
+      // DOM Elements
+      const elClock = document.getElementById('live-clock');
+      const elLiveDateLabel = document.getElementById('live-date-label');
+      const elDatePicker = document.getElementById('date-picker');
+      const elSelectedDateText = document.getElementById('selected-date-text');
+      const elRecordCountText = document.getElementById('record-count-text');
+
+      const elStatHadir = document.getElementById('stat-hadir');
+      const elStatIzin = document.getElementById('stat-izin');
+      const elStatSakit = document.getElementById('stat-sakit');
+      const elStatAlpa = document.getElementById('stat-alpa');
+      const elPctHadir = document.getElementById('pct-hadir');
+      const elPctIzin = document.getElementById('pct-izin');
+      const elPctSakit = document.getElementById('pct-sakit');
+      const elPctAlpa = document.getElementById('pct-alpa');
+
+      const elForm = document.getElementById('attendance-form');
+      const elFormTitle = document.getElementById('form-title');
+      const elEditId = document.getElementById('edit-record-id');
+      const elInputName = document.getElementById('input-name');
+      const elInputRole = document.getElementById('input-role');
+      const elInputCheckIn = document.getElementById('input-checkin');
+      const elInputCheckOut = document.getElementById('input-checkout');
+      const elInputNote = document.getElementById('input-note');
+      const elTimeFields = document.getElementById('time-fields');
+      const elBtnSubmit = document.getElementById('btn-submit');
+      const elBtnCancelEdit = document.getElementById('btn-cancel-edit');
+      const elMemberSuggestions = document.getElementById('member-suggestions');
+
+      const elSearch = document.getElementById('search-input');
+      const elFilterStatus = document.getElementById('filter-status');
+      const elTableBody = document.getElementById('attendance-table-body');
+      const elMobileList = document.getElementById('attendance-mobile-list');
+      const elEmptyAttendance = document.getElementById('attendance-empty');
+
+      const elTabAttendance = document.getElementById('tab-attendance');
+      const elTabMembers = document.getElementById('tab-members');
+      const elPanelAttendance = document.getElementById('panel-attendance');
+      const elPanelMembers = document.getElementById('panel-members');
+      const elAttendanceFilters = document.getElementById('attendance-filters');
+
+      const elMemberForm = document.getElementById('member-form');
+      const elNewMemberName = document.getElementById('new-member-name');
+      const elNewMemberRole = document.getElementById('new-member-role');
+      const elMembersBody = document.getElementById('members-table-body');
+      const elMembersEmpty = document.getElementById('members-empty');
+      const elMemberCountText = document.getElementById('member-count-text');
+
+      function showToast(message) {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        toast.className = 'toast-enter pointer-events-auto px-3.5 py-2 rounded-lg text-xs font-medium bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] shadow-md';
+        toast.textContent = message;
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transition = 'opacity 0.2s ease';
+          setTimeout(() => toast.remove(), 220);
+        }, 2500);
+      }
+
+      function updateClock() {
+        const now = new Date();
+        elClock.textContent = now.toLocaleTimeString('id-ID', {
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: false
+        }).replace(/\./g, ':');
+        elLiveDateLabel.textContent = `Hari ini: ${formatIndoDate(getTodayISO())}`;
+      }
+
+      function getSelectedStatus() {
+        const checked = document.querySelector('input[name="status"]:checked');
+        return checked ? checked.value : 'Hadir';
+      }
+
+      function setSelectedStatus(val) {
+        const radio = document.querySelector(`input[name="status"][value="${val}"]`);
+        if (radio) radio.checked = true;
+        toggleTimeFields();
+      }
+
+      function toggleTimeFields() {
+        const status = getSelectedStatus();
+        if (status === 'Hadir') {
+          elTimeFields.classList.remove('opacity-50', 'pointer-events-none');
+          if (!elEditId.value && !elInputCheckIn.value) {
+            elInputCheckIn.value = getCurrentTimeHHMM();
+          }
+        } else {
+          elTimeFields.classList.add('opacity-50', 'pointer-events-none');
+          elInputCheckIn.value = '';
+          elInputCheckOut.value = '';
+        }
+      }
+
+      function ensureMemberExists(name, role) {
+        const trimmed = name.trim();
+        if (!trimmed) return;
+        const existing = members.find(m => m.name.toLowerCase() === trimmed.toLowerCase());
+        if (!existing) {
+          members.push({ id: uid(), name: trimmed, role: (role || '').trim() });
+        } else if (role && role.trim() && !existing.role) {
+          existing.role = role.trim();
+        }
+      }
+
+      function statusBadgeClass(status) {
+        switch (status) {
+          case 'Hadir': return 'status-hadir';
+          case 'Izin': return 'status-izin';
+          case 'Sakit': return 'status-sakit';
+          case 'Alpa': return 'status-alpa';
+          default: return 'status-hadir';
+        }
+      }
+
+      function renderStats(dayRecords) {
+        const counts = { Hadir: 0, Izin: 0, Sakit: 0, Alpa: 0 };
+        dayRecords.forEach(r => {
+          if (counts[r.status] !== undefined) counts[r.status]++;
+        });
+        const total = dayRecords.length || 1;
+        elStatHadir.textContent = counts.Hadir;
+        elStatIzin.textContent = counts.Izin;
+        elStatSakit.textContent = counts.Sakit;
+        elStatAlpa.textContent = counts.Alpa;
+
+        elPctHadir.textContent = dayRecords.length ? `${Math.round((counts.Hadir / total) * 100)}%` : '0%';
+        elPctIzin.textContent = dayRecords.length ? `${Math.round((counts.Izin / total) * 100)}%` : '0%';
+        elPctSakit.textContent = dayRecords.length ? `${Math.round((counts.Sakit / total) * 100)}%` : '0%';
+        elPctAlpa.textContent = dayRecords.length ? `${Math.round((counts.Alpa / total) * 100)}%` : '0%';
+      }
+
+      function renderSuggestions() {
+        elMemberSuggestions.innerHTML = members
+          .map(m => `<option value="${escapeHtml(m.name)}">${escapeHtml(m.role || '')}</option>`)
+          .join('');
+      }
+
+      function renderAttendanceList() {
+        const dayRecords = records.filter(r => r.date === selectedDate);
+        renderStats(dayRecords);
+
+        elSelectedDateText.textContent = formatIndoDate(selectedDate);
+
+        const q = elSearch.value.trim().toLowerCase();
+        const statusFilter = elFilterStatus.value;
+
+        const filtered = dayRecords.filter(r => {
+          const matchesQuery = !q ||
+            r.name.toLowerCase().includes(q) ||
+            (r.role && r.role.toLowerCase().includes(q)) ||
+            (r.note && r.note.toLowerCase().includes(q));
+          const matchesStatus = statusFilter === 'Semua' || r.status === statusFilter;
+          return matchesQuery && matchesStatus;
+        });
+
+        elRecordCountText.textContent = `${filtered.length} dari ${dayRecords.length} catatan`;
+
+        if (filtered.length === 0) {
+          elTableBody.innerHTML = '';
+          elMobileList.innerHTML = '';
+          elEmptyAttendance.classList.remove('hidden');
+          return;
+        }
+
+        elEmptyAttendance.classList.add('hidden');
+
+        // Desktop rows
+        elTableBody.innerHTML = filtered.map(r => {
+          const canClockOut = r.status === 'Hadir' && !r.checkOut;
+          return `
+            <tr class="hover:bg-[var(--content)]/60 transition">
+              <td class="py-3 px-4 align-middle">
+                <div class="font-medium text-[var(--foreground)]">${escapeHtml(r.name)}</div>
+                ${r.role ? `<div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(r.role)}</div>` : ''}
+              </td>
+              <td class="py-3 px-3 align-middle">
+                <span class="inline-block text-xs font-medium px-2 py-0.5 rounded-md border ${statusBadgeClass(r.status)}">${escapeHtml(r.status)}</span>
+              </td>
+              <td class="py-3 px-3 align-middle font-mono text-xs tabular-nums text-[var(--foreground)]">
+                ${r.checkIn ? escapeHtml(r.checkIn) : '<span class="text-[var(--muted-foreground)]">-</span>'}
+              </td>
+              <td class="py-3 px-3 align-middle font-mono text-xs tabular-nums text-[var(--foreground)]">
+                ${r.checkOut
+                  ? escapeHtml(r.checkOut)
+                  : (canClockOut
+                    ? `<button type="button" data-action="checkout" data-id="${escapeHtml(r.id)}" class="font-sans text-xs px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--content)] text-[var(--primary)] hover:opacity-85 cursor-pointer">Pulang</button>`
+                    : '<span class="text-[var(--muted-foreground)]">-</span>')
+                }
+              </td>
+              <td class="py-3 px-3 align-middle text-xs text-[var(--muted-foreground)] max-w-[180px] truncate" title="${escapeHtml(r.note)}">
+                ${r.note ? escapeHtml(r.note) : '-'}
+              </td>
+              <td class="py-3 px-4 align-middle text-right whitespace-nowrap space-x-1.5">
+                <button type="button" data-action="edit" data-id="${escapeHtml(r.id)}" class="text-xs px-2 py-1 rounded border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--content)] cursor-pointer">Ubah</button>
+                <button type="button" data-action="delete" data-id="${escapeHtml(r.id)}" class="text-xs px-2 py-1 rounded border border-[var(--border)] text-[var(--error)] hover:bg-[var(--content)] cursor-pointer">Hapus</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        // Mobile cards
+        elMobileList.innerHTML = filtered.map(r => {
+          const canClockOut = r.status === 'Hadir' && !r.checkOut;
+          return `
+            <div class="p-3.5 space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="font-medium text-sm text-[var(--foreground)] truncate">${escapeHtml(r.name)}</div>
+                  ${r.role ? `<div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(r.role)}</div>` : ''}
+                </div>
+                <span class="shrink-0 text-xs font-medium px-2 py-0.5 rounded-md border ${statusBadgeClass(r.status)}">${escapeHtml(r.status)}</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[var(--muted-foreground)]">
+                <span>Masuk: <strong class="font-mono text-[var(--foreground)]">${r.checkIn ? escapeHtml(r.checkIn) : '-'}</strong></span>
+                <span>Pulang: <strong class="font-mono text-[var(--foreground)]">${r.checkOut ? escapeHtml(r.checkOut) : '-'}</strong></span>
+              </div>
+              ${r.note ? `<p class="text-xs text-[var(--muted-foreground)]">Catatan: ${escapeHtml(r.note)}</p>` : ''}
+              <div class="flex flex-wrap items-center gap-2 pt-1">
+                ${canClockOut ? `<button type="button" data-action="checkout" data-id="${escapeHtml(r.id)}" class="text-xs px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--content)] text-[var(--primary)] font-medium cursor-pointer">Absen Pulang</button>` : ''}
+                <button type="button" data-action="edit" data-id="${escapeHtml(r.id)}" class="text-xs px-2.5 py-1 rounded border border-[var(--border)] text-[var(--foreground)] cursor-pointer">Ubah</button>
+                <button type="button" data-action="delete" data-id="${escapeHtml(r.id)}" class="text-xs px-2.5 py-1 rounded border border-[var(--border)] text-[var(--error)] cursor-pointer">Hapus</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderMembersList() {
+        elMemberCountText.textContent = `${members.length} anggota`;
+        if (members.length === 0) {
+          elMembersBody.innerHTML = '';
+          elMembersEmpty.classList.remove('hidden');
+          return;
+        }
+        elMembersEmpty.classList.add('hidden');
+
+        elMembersBody.innerHTML = members.map(m => {
+          const memberRecs = records.filter(r => r.name.toLowerCase() === m.name.toLowerCase());
+          const c = { Hadir: 0, Izin: 0, Sakit: 0, Alpa: 0 };
+          memberRecs.forEach(r => { if (c[r.status] !== undefined) c[r.status]++; });
+          const alreadyOnDate = records.some(r => r.date === selectedDate && r.name.toLowerCase() === m.name.toLowerCase());
+
+          return `
+            <tr class="hover:bg-[var(--content)]/60 transition">
+              <td class="py-3 px-4 align-middle">
+                <div class="font-medium text-[var(--foreground)]">${escapeHtml(m.name)}</div>
+                ${m.role ? `<div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(m.role)}</div>` : ''}
+              </td>
+              <td class="py-3 px-2.5 text-center font-mono text-xs tabular-nums text-[var(--success)] font-medium">${c.Hadir}</td>
+              <td class="py-3 px-2.5 text-center font-mono text-xs tabular-nums text-[var(--primary)] font-medium">${c.Izin}</td>
+              <td class="py-3 px-2.5 text-center font-mono text-xs tabular-nums text-[var(--warning)] font-medium">${c.Sakit}</td>
+              <td class="py-3 px-2.5 text-center font-mono text-xs tabular-nums text-[var(--error)] font-medium">${c.Alpa}</td>
+              <td class="py-3 px-4 text-right whitespace-nowrap space-x-1.5">
+                ${alreadyOnDate
+                  ? `<span class="text-xs text-[var(--muted-foreground)] px-2 py-1">Sudah tercatat</span>`
+                  : `<button type="button" data-action="quick-present" data-member-id="${escapeHtml(m.id)}" class="text-xs px-2.5 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">Hadir</button>`
+                }
+                <button type="button" data-action="delete-member" data-member-id="${escapeHtml(m.id)}" class="text-xs px-2 py-1 rounded border border-[var(--border)] text-[var(--error)] hover:bg-[var(--content)] cursor-pointer">Hapus</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function renderAll() {
+        renderSuggestions();
+        renderAttendanceList();
+        renderMembersList();
+      }
+
+      function resetForm() {
+        elEditId.value = '';
+        elFormTitle.textContent = 'Catat Kehadiran';
+        elBtnSubmit.textContent = 'Simpan Absensi';
+        elBtnCancelEdit.classList.add('hidden');
+        elInputName.value = '';
+        elInputRole.value = '';
+        elInputNote.value = '';
+        setSelectedStatus('Hadir');
+        elInputCheckIn.value = getCurrentTimeHHMM();
+        elInputCheckOut.value = '';
+      }
+
+      // Event Listeners
+      document.querySelectorAll('input[name="status"]').forEach(radio => {
+        radio.addEventListener('change', toggleTimeFields);
+      });
+
+      elInputName.addEventListener('input', () => {
+        const val = elInputName.value.trim().toLowerCase();
+        const found = members.find(m => m.name.toLowerCase() === val);
+        if (found && found.role && !elInputRole.value.trim()) {
+          elInputRole.value = found.role;
+        }
+      });
+
+      elForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = elInputName.value.trim();
+        if (!name) return;
+
+        const role = elInputRole.value.trim();
+        const status = getSelectedStatus();
+        const checkIn = status === 'Hadir' ? (elInputCheckIn.value || getCurrentTimeHHMM()) : '';
+        const checkOut = status === 'Hadir' ? elInputCheckOut.value : '';
+        const note = elInputNote.value.trim();
+        const editId = elEditId.value;
+
+        ensureMemberExists(name, role);
+
+        if (editId) {
+          const idx = records.findIndex(r => r.id === editId);
+          if (idx !== -1) {
+            records[idx] = { ...records[idx], name, role, status, checkIn, checkOut, note };
+            showToast(`Data absensi ${name} diperbarui.`);
+          }
+        } else {
+          // Cek apakah nama sudah ada di tanggal terpilih
+          const dupIdx = records.findIndex(r => r.date === selectedDate && r.name.toLowerCase() === name.toLowerCase());
+          if (dupIdx !== -1) {
+            records[dupIdx] = { ...records[dupIdx], name, role, status, checkIn, checkOut, note };
+            showToast(`Absensi ${name} pada tanggal ini diperbarui.`);
+          } else {
+            records.unshift({
+              id: uid(),
+              date: selectedDate,
+              name,
+              role,
+              status,
+              checkIn,
+              checkOut,
+              note
+            });
+            showToast(`Absensi ${name} (${status}) tersimpan.`);
+          }
+        }
+
+        saveState();
+        resetForm();
+        renderAll();
+      });
+
+      elBtnCancelEdit.addEventListener('click', resetForm);
+
+      elDatePicker.addEventListener('change', () => {
+        if (elDatePicker.value) {
+          selectedDate = elDatePicker.value;
+          resetForm();
+          renderAll();
+        }
+      });
+
+      elSearch.addEventListener('input', renderAttendanceList);
+      elFilterStatus.addEventListener('change', renderAttendanceList);
+
+      // Delegate table/mobile list clicks
+      function handleAttendanceAction(e) {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const action = btn.dataset.action;
+        const id = btn.dataset.id;
+        const rec = records.find(r => r.id === id);
+        if (!rec) return;
+
+        if (action === 'checkout') {
+          rec.checkOut = getCurrentTimeHHMM();
+          saveState();
+          renderAll();
+          showToast(`${rec.name} tercatat pulang pukul ${rec.checkOut}.`);
+        } else if (action === 'edit') {
+          elEditId.value = rec.id;
+          elFormTitle.textContent = 'Ubah Catatan Absensi';
+          elBtnSubmit.textContent = 'Perbarui Absensi';
+          elBtnCancelEdit.classList.remove('hidden');
+          elInputName.value = rec.name;
+          elInputRole.value = rec.role || '';
+          setSelectedStatus(rec.status);
+          elInputCheckIn.value = rec.checkIn || '';
+          elInputCheckOut.value = rec.checkOut || '';
+          elInputNote.value = rec.note || '';
+          elInputName.focus();
+          elForm.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        } else if (action === 'delete') {
+          records = records.filter(r => r.id !== id);
+          if (elEditId.value === id) resetForm();
+          saveState();
+          renderAll();
+          showToast(`Catatan ${rec.name} dihapus.`);
+        }
+      }
+
+      elTableBody.addEventListener('click', handleAttendanceAction);
+      elMobileList.addEventListener('click', handleAttendanceAction);
+
+      // Absen hadir anggota belum tercatat
+      document.getElementById('btn-mark-all-present').addEventListener('click', () => {
+        if (members.length === 0) {
+          showToast('Belum ada daftar anggota.');
+          return;
+        }
+        const nowTime = getCurrentTimeHHMM();
+        let added = 0;
+        members.forEach(m => {
+          const exists = records.some(r => r.date === selectedDate && r.name.toLowerCase() === m.name.toLowerCase());
+          if (!exists) {
+            records.push({
+              id: uid(),
+              date: selectedDate,
+              name: m.name,
+              role: m.role || '',
+              status: 'Hadir',
+              checkIn: nowTime,
+              checkOut: '',
+              note: ''
+            });
+            added++;
+          }
+        });
+        if (added === 0) {
+          showToast('Semua anggota sudah tercatat pada tanggal ini.');
+        } else {
+          saveState();
+          renderAll();
+          showToast(`${added} anggota dicatat Hadir.`);
+        }
+      });
+
+      // Tabs
+      function switchTab(tab) {
+        activeTab = tab;
+        const isAtt = tab === 'attendance';
+        elTabAttendance.setAttribute('aria-selected', String(isAtt));
+        elTabMembers.setAttribute('aria-selected', String(!isAtt));
+        elPanelAttendance.classList.toggle('hidden', !isAtt);
+        elAttendanceFilters.classList.toggle('hidden', !isAtt);
+        elPanelMembers.classList.toggle('hidden', isAtt);
+      }
+
+      elTabAttendance.addEventListener('click', () => switchTab('attendance'));
+      elTabMembers.addEventListener('click', () => switchTab('members'));
+
+      // Member management
+      elMemberForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = elNewMemberName.value.trim();
+        const role = elNewMemberRole.value.trim();
+        if (!name) return;
+        const exists = members.some(m => m.name.toLowerCase() === name.toLowerCase());
+        if (exists) {
+          showToast(`${name} sudah ada di daftar anggota.`);
+          return;
+        }
+        members.push({ id: uid(), name, role });
+        saveState();
+        elNewMemberName.value = '';
+        elNewMemberRole.value = '';
+        renderAll();
+        showToast(`Anggota ${name} ditambahkan.`);
+      });
+
+      elMembersBody.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const action = btn.dataset.action;
+        const memberId = btn.dataset.memberId;
+        const member = members.find(m => m.id === memberId);
+        if (!member) return;
+
+        if (action === 'quick-present') {
+          records.unshift({
+            id: uid(),
+            date: selectedDate,
+            name: member.name,
+            role: member.role || '',
+            status: 'Hadir',
+            checkIn: getCurrentTimeHHMM(),
+            checkOut: '',
+            note: ''
+          });
+          saveState();
+          renderAll();
+          showToast(`${member.name} dicatat Hadir.`);
+        } else if (action === 'delete-member') {
+          members = members.filter(m => m.id !== memberId);
+          saveState();
+          renderAll();
+          showToast(`${member.name} dihapus dari daftar anggota.`);
+        }
+      });
+
+      // Export CSV
+      document.getElementById('btn-export-csv').addEventListener('click', () => {
+        const dayRecords = records.filter(r => r.date === selectedDate);
+        const target = dayRecords.length > 0 ? dayRecords : records;
+        if (target.length === 0) {
+          showToast('Tidak ada data untuk diekspor.');
+          return;
+        }
+        const csvEscape = (v) => `"${String(v || '').replace(/"/g, '""')}"`;
+        const header = ['Tanggal', 'Nama', 'Divisi/Kelas', 'Status', 'Jam Masuk', 'Jam Pulang', 'Catatan'];
+        const rows = target.map(r => [
+          r.date, r.name, r.role || '', r.status, r.checkIn || '', r.checkOut || '', r.note || ''
+        ].map(csvEscape).join(','));
+
+        const csvContent = '\uFEFF' + [header.join(','), ...rows].join('\n');
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `absensi-${selectedDate}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('File CSV berhasil diunduh.');
+      });
+
+      // Load Demo & Clear Data (inline confirmation)
+      const elResetControls = document.getElementById('reset-controls');
+      const elConfirmBar = document.getElementById('confirm-clear-bar');
+
+      document.getElementById('btn-load-demo').addEventListener('click', () => {
+        const { seedMembers, seedRecords } = createSeedData();
+        seedMembers.forEach(sm => {
+          if (!members.some(m => m.name.toLowerCase() === sm.name.toLowerCase())) {
+            members.push(sm);
+          }
+        });
+        seedRecords.forEach(sr => {
+          if (!records.some(r => r.date === sr.date && r.name.toLowerCase() === sr.name.toLowerCase())) {
+            records.push(sr);
+          }
+        });
+        saveState();
+        renderAll();
+        showToast('Data contoh berhasil dimuat.');
+      });
+
+      document.getElementById('btn-ask-clear').addEventListener('click', () => {
+        elResetControls.classList.add('hidden');
+        elConfirmBar.classList.remove('hidden');
+      });
+
+      document.getElementById('btn-cancel-clear').addEventListener('click', () => {
+        elConfirmBar.classList.add('hidden');
+        elResetControls.classList.remove('hidden');
+      });
+
+      document.getElementById('btn-confirm-clear').addEventListener('click', () => {
+        records = [];
+        members = [];
+        saveState();
+        resetForm();
+        renderAll();
+        elConfirmBar.classList.add('hidden');
+        elResetControls.classList.remove('hidden');
+        showToast('Semua data telah dihapus.');
+      });
+
+      // Init
+      loadState();
+      elDatePicker.value = selectedDate;
+      updateClock();
+      setInterval(updateClock, 1000);
+      resetForm();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
