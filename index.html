@@ -3,21 +3,35 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b1b26">
+<meta name="theme-color" content="#08161f">
 <meta name="color-scheme" content="dark">
+<meta name="description" content="Dhoqi Dofiri, M.E., APW. — Praktisi Ekonomi Syariah, Teknologi Digital, dan Pendidikan. Mengenal keahlian dan tiga pilar karya: Dhodo Indonesia, Dhoqi Store, dan Dofiri Al-Maduri.">
+<meta property="og:title" content="Dhoqi Dofiri, M.E., APW.">
+<meta property="og:description" content="Ekonomi Syariah, teknologi digital, dan pendidikan dalam satu semangat pengabdian.">
+<meta property="og:type" content="website">
 <meta name="facebook-domain-verification" content="dym8iv7k5s318e9qve6i20m3b9uz4v">
 <title>Dhoqi Dofiri, M.E., APW.</title>
 <link rel="icon" href="https://res.cloudinary.com/dg6pkp301/image/upload/v1792884790/IMG_20261025_063248_012_uyglm1.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body id="home">
 
-<header class="nav">
-  <a href="#home" class="brand" aria-label="Beranda"><img class="dhodo" alt="Logo DHODO"></a>
-  <button id="menuBtn" aria-label="Menu"><i class="bi bi-list"></i></button>
-  <nav id="menu">
+<header class="nav" id="navbar">
+  <a href="#home" class="brand" aria-label="Beranda Dhoqi Dofiri">
+    <img class="dhodo" alt="Logo DHODO">
+    <span class="brand-text">
+      <strong>Dhoqi Dofiri</strong>
+      <small>M.E., APW.</small>
+    </span>
+  </a>
+  <button id="menuBtn" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="menu">
+    <i class="bi bi-list"></i>
+  </button>
+  <nav id="menu" aria-label="Navigasi utama">
     <a href="#home">Home</a>
     <a href="https://dhoqidofiri.my.id/cv">CV</a>
     <a href="https://dhoqidofiri.my.id/konsultasi">Konsultasi</a>
@@ -25,68 +39,148 @@
   </nav>
 </header>
 
-<section class="hero">
-  <canvas id="net"></canvas>
-  <div class="hero-body">
-    <img class="photo me" alt="Dhoqi Dofiri">
-    <h1>Dhoqi Dofiri, M.E., APW.</h1>
-    <a class="btn" href="#pilar">Lihat 3 Pilar</a>
-  </div>
-</section>
+<main>
+  <section class="hero">
+    <canvas id="net" aria-hidden="true"></canvas>
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-body">
+      <div class="portrait-wrap">
+        <img class="photo me" alt="Dhoqi Dofiri">
+      </div>
+      <p class="eyebrow">Ekonomi Syariah · Teknologi · Pendidikan</p>
+      <h1>Dhoqi Dofiri, <span>M.E.,&nbsp;APW.</span></h1>
+      <p class="hero-lead">Menghubungkan nilai keilmuan, inovasi teknologi digital, dan pengembangan kapasitas umat dalam karya yang amanah serta berkelanjutan.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#pilar">Lihat 3 Pilar <i class="bi bi-arrow-down-short"></i></a>
+        <a class="btn btn-ghost" href="https://dhoqidofiri.my.id/konsultasi">Konsultasi <i class="bi bi-arrow-up-right"></i></a>
+      </div>
+    </div>
+    <a href="#keahlian" class="scroll-cue" aria-label="Gulir ke Keahlian"><span></span></a>
+  </section>
 
-<section class="section">
-  <h2 class="reveal">Keahlian</h2>
-  <div class="grid skills">
-    <article class="box reveal"><i class="bi bi-mortarboard"></i><h3>Ekonomi Syariah</h3><p>Konsultasi dan pendampingan bisnis syariah.</p></article>
-    <article class="box reveal"><i class="bi bi-code-slash"></i><h3>Teknologi Digital</h3><p>Website, website kampus, dan jurnal OJS.</p></article>
-    <article class="box reveal"><i class="bi bi-shield-check"></i><h3>Maintenance &amp; Security</h3><p>Website aman, stabil, dan optimal.</p></article>
-    <article class="box reveal"><i class="bi bi-people"></i><h3>Kolaborasi</h3><p>Terbuka untuk individu dan institusi.</p></article>
-  </div>
-</section>
+  <section class="section" id="keahlian">
+    <div class="section-head reveal">
+      <p class="eyebrow">Bidang Fokus</p>
+      <h2>Keahlian</h2>
+      <div class="ornament" aria-hidden="true"><span></span><i class="bi bi-diamond-fill"></i><span></span></div>
+    </div>
+    <div class="grid skills">
+      <article class="box skill-card reveal" style="--delay:0ms">
+        <div class="card-top">
+          <span class="icon-vessel"><i class="bi bi-mortarboard"></i></span>
+          <span class="card-index">01</span>
+        </div>
+        <h3>Ekonomi Syariah</h3>
+        <p>Konsultasi dan pendampingan bisnis syariah yang terukur dan berintegritas.</p>
+      </article>
+      <article class="box skill-card reveal" style="--delay:80ms">
+        <div class="card-top">
+          <span class="icon-vessel"><i class="bi bi-code-slash"></i></span>
+          <span class="card-index">02</span>
+        </div>
+        <h3>Teknologi Digital</h3>
+        <p>Perancangan website, portal kampus, sistem informasi, dan jurnal OJS.</p>
+      </article>
+      <article class="box skill-card reveal" style="--delay:160ms">
+        <div class="card-top">
+          <span class="icon-vessel"><i class="bi bi-shield-check"></i></span>
+          <span class="card-index">03</span>
+        </div>
+        <h3>Maintenance &amp; Security</h3>
+        <p>Pemeliharaan berkala agar website tetap aman, stabil, cepat, dan optimal.</p>
+      </article>
+      <article class="box skill-card reveal" style="--delay:240ms">
+        <div class="card-top">
+          <span class="icon-vessel"><i class="bi bi-people"></i></span>
+          <span class="card-index">04</span>
+        </div>
+        <h3>Kolaborasi</h3>
+        <p>Terbuka untuk sinergi strategis bersama individu, komunitas, dan institusi.</p>
+      </article>
+    </div>
+  </section>
 
-<section class="section" id="pilar">
-  <h2 class="reveal">Tiga Pilar, <em>Satu Semangat.</em></h2>
-  <div class="grid pillars">
-    <a class="box toska reveal" href="https://www.dhodo.id" target="_blank" rel="noopener">
-      <span class="ring"><img class="dhodo" alt="Logo DHODO"></span>
-      <h3>Dhodo Indonesia</h3><p>Teknologi digital, website, dan sistem informasi.</p><b>Kunjungi ↗</b>
-    </a>
-    <a class="box merah reveal" href="https://www.dhoqi.com" target="_blank" rel="noopener">
-      <span class="ring"><img class="dhodo" alt="Logo DHODO"></span>
-      <h3>Dhoqi Store</h3><p>Komputer, perangkat teknologi, dan kebutuhan digital.</p><b>Kunjungi ↗</b>
-    </a>
-    <a class="box hijau reveal" href="https://www.dofiri.net" target="_blank" rel="noopener">
-      <span class="ring"><img class="dhodo" alt="Logo DHODO"></span>
-      <h3>Dofiri Al-Maduri</h3><p>Kursus, pelatihan, workshop, dan berbagi ilmu.</p><b>Kunjungi ↗</b>
-    </a>
-  </div>
-</section>
+  <section class="section" id="pilar">
+    <div class="section-head reveal">
+      <p class="eyebrow">Ekosistem Karya</p>
+      <h2>Tiga Pilar, <em>Satu Semangat.</em></h2>
+      <div class="ornament" aria-hidden="true"><span></span><i class="bi bi-diamond-fill"></i><span></span></div>
+    </div>
+    <div class="grid pillars">
+      <a class="box pillar toska reveal" style="--delay:0ms" href="https://www.dhodo.id" target="_blank" rel="noopener noreferrer">
+        <span class="ring"><img class="dhodo" alt="Logo DHODO"></span>
+        <span class="domain">dhodo.id</span>
+        <h3>Dhodo Indonesia</h3>
+        <p>Teknologi digital, website, dan sistem informasi.</p>
+        <b>Kunjungi <span class="arrow">↗</span></b>
+      </a>
+      <a class="box pillar merah reveal" style="--delay:90ms" href="https://www.dhoqi.com" target="_blank" rel="noopener noreferrer">
+        <span class="ring"><img class="dhodo" alt="Logo DHODO"></span>
+        <span class="domain">dhoqi.com</span>
+        <h3>Dhoqi Store</h3>
+        <p>Komputer, perangkat teknologi, dan kebutuhan digital.</p>
+        <b>Kunjungi <span class="arrow">↗</span></b>
+      </a>
+      <a class="box pillar hijau reveal" style="--delay:180ms" href="https://www.dofiri.net" target="_blank" rel="noopener noreferrer">
+        <span class="ring"><img class="dhodo" alt="Logo DHODO"></span>
+        <span class="domain">dofiri.net</span>
+        <h3>Dofiri Al-Maduri</h3>
+        <p>Kursus, pelatihan, workshop, dan berbagi ilmu.</p>
+        <b>Kunjungi <span class="arrow">↗</span></b>
+      </a>
+    </div>
+  </section>
+</main>
 
 <footer>
   <div class="foot">
-    <div>
-      <img class="footlogo me" alt="Dhoqi Dofiri">
-      <h3>Dhoqi Dofiri, M.E., APW.</h3>
-      <p>Ekonomi Syariah, teknologi, dan pendidikan.</p>
+    <div class="foot-brand">
+      <div class="foot-profile">
+        <img class="footlogo me" alt="Dhoqi Dofiri">
+        <div>
+          <h3>Dhoqi Dofiri, M.E., APW.</h3>
+          <span class="foot-role">Ekonomi Syariah · Teknologi · Pendidikan</span>
+        </div>
+      </div>
+      <p>Berkhidmat melalui pengajaran, pendampingan bisnis syariah, serta pengembangan ekosistem teknologi digital.</p>
     </div>
+
     <div class="links">
       <h3>Jelajahi</h3>
-      <a href="https://dhoqidofiri.my.id/cv">CV</a>
+      <a href="#home">Beranda</a>
+      <a href="https://dhoqidofiri.my.id/cv">Curriculum Vitae</a>
       <a href="https://dhoqidofiri.my.id/konsultasi">Konsultasi</a>
       <a href="https://dhoqidofiri.my.id/kontak">Kontak</a>
     </div>
+
     <div class="links">
+      <h3>Tiga Pilar</h3>
+      <a href="https://www.dhodo.id" target="_blank" rel="noopener noreferrer">Dhodo Indonesia ↗</a>
+      <a href="https://www.dhoqi.com" target="_blank" rel="noopener noreferrer">Dhoqi Store ↗</a>
+      <a href="https://www.dofiri.net" target="_blank" rel="noopener noreferrer">Dofiri Al-Maduri ↗</a>
+    </div>
+
+    <div class="links foot-map">
       <h3>Lokasi</h3>
-      <iframe title="Peta Alun-Alun Sampang" loading="lazy" src="https://www.google.com/maps?q=alun+alun+sampang&z=15&output=embed"></iframe>
-      <a href="https://www.google.com/maps/search/alun+alun+sampang/@-7.1918425,113.2358086,15z" target="_blank" rel="noopener">Buka di Google Maps ↗</a>
+      <div class="map-frame">
+        <iframe title="Peta Alun-Alun Sampang" loading="lazy" src="https://www.google.com/maps?q=alun+alun+sampang&z=15&output=embed"></iframe>
+      </div>
+      <a class="map-link" href="https://www.google.com/maps/search/alun+alun+sampang/@-7.1918425,113.2358086,15z" target="_blank" rel="noopener noreferrer">Buka di Google Maps ↗</a>
     </div>
   </div>
   <p class="copy">© 2023–2026 Dhoqi Dofiri</p>
 </footer>
 
-<a class="float wa" href="https://wa.me/6285257059250?text=Assalamualaikum%20Dhoqi%20Dofiri%2C%20saya%20ingin%20bertanya." target="_blank" rel="noopener" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
-<audio id="song" src="audio/dear-god.mp3" loop></audio>
-<button class="float music" id="musicBtn" aria-label="Putar atau hentikan musik"><i class="bi bi-music-note-beamed"></i></button>
+<a class="float wa" href="https://wa.me/6285257059250?text=Assalamualaikum%20Dhoqi%20Dofiri%2C%20saya%20ingin%20bertanya." target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp">
+  <i class="bi bi-whatsapp"></i>
+  <span class="float-label">WhatsApp</span>
+</a>
+
+<audio id="song" src="audio/dear-god.mp3" preload="none" loop></audio>
+<button class="float music" id="musicBtn" aria-label="Putar atau hentikan musik" aria-pressed="false">
+  <i class="bi bi-music-note-beamed"></i>
+  <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+</button>
 
 <script>
 const $ = id => document.getElementById(id);
@@ -94,39 +188,146 @@ const set = (s, url) => document.querySelectorAll(s).forEach(i => i.src = url);
 set(".dhodo", "https://res.cloudinary.com/dg6pkp301/image/upload/v1792884790/IMG_20261025_063248_012_uyglm1.jpg");
 set(".me", "https://res.cloudinary.com/rroc1q5x/image/upload/v1797913617/WhatsApp_Image_2026-12-22_at_11.24.26.jpg");
 
-$("menuBtn").onclick = () => $("menu").classList.toggle("open");
-$("menu").onclick = () => $("menu").classList.remove("open");
-$("musicBtn").onclick = () => {
-  const s = $("song");
-  s.paused ? s.play() : s.pause();
-};
-$("song").onplay = () => $("musicBtn").classList.add("on");
-$("song").onpause = () => $("musicBtn").classList.remove("on");
+const navbar = $("navbar");
+const menuBtn = $("menuBtn");
+const menu = $("menu");
 
-const io = new IntersectionObserver(l => l.forEach(e => e.isIntersecting && e.target.classList.add("show")));
+const syncNav = () => navbar.classList.toggle("scrolled", window.scrollY > 24);
+addEventListener("scroll", syncNav, { passive: true });
+syncNav();
+
+menuBtn.onclick = () => {
+  const open = menu.classList.toggle("open");
+  navbar.classList.toggle("menu-open", open);
+  menuBtn.setAttribute("aria-expanded", String(open));
+  menuBtn.innerHTML = open ? '<i class="bi bi-x-lg"></i>' : '<i class="bi bi-list"></i>';
+};
+menu.onclick = e => {
+  if (e.target.tagName === "A") {
+    menu.classList.remove("open");
+    navbar.classList.remove("menu-open");
+    menuBtn.setAttribute("aria-expanded", "false");
+    menuBtn.innerHTML = '<i class="bi bi-list"></i>';
+  }
+};
+
+const song = $("song");
+const musicBtn = $("musicBtn");
+song.volume = 0.4;
+musicBtn.onclick = () => {
+  if (song.paused) {
+    song.play().catch(() => {});
+  } else {
+    song.pause();
+  }
+};
+song.onplay = () => {
+  musicBtn.classList.add("on");
+  musicBtn.setAttribute("aria-pressed", "true");
+};
+song.onpause = () => {
+  musicBtn.classList.remove("on");
+  musicBtn.setAttribute("aria-pressed", "false");
+};
+
+const io = new IntersectionObserver(
+  entries => entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("show");
+      io.unobserve(entry.target);
+    }
+  }),
+  { threshold: 0.14 }
+);
 document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 
-const c = $("net"), x = c.getContext("2d");
-let d = [];
-function size() {
-  c.width = c.offsetWidth; c.height = c.offsetHeight;
-  d = Array.from({ length: Math.min(60, c.width / 20) }, () => ({ x: Math.random() * c.width, y: Math.random() * c.height, a: (Math.random() - .5) / 2, b: (Math.random() - .5) / 2 }));
-}
-function draw() {
-  x.clearRect(0, 0, c.width, c.height);
-  x.fillStyle = x.strokeStyle = "rgba(212,184,120,.3)";
-  d.forEach((p, i) => {
-    p.x += p.a; p.y += p.b;
-    if (p.x < 0 || p.x > c.width) p.a *= -1;
-    if (p.y < 0 || p.y > c.height) p.b *= -1;
-    x.fillRect(p.x, p.y, 2, 2);
-    d.slice(i + 1).forEach(q => {
-      if (Math.hypot(p.x - q.x, p.y - q.y) < 100) { x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(q.x, q.y); x.stroke(); }
-    });
+document.querySelectorAll(".box").forEach(card => {
+  card.addEventListener("pointermove", e => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+    card.style.setProperty("--my", (e.clientY - r.top) + "px");
   });
-  requestAnimationFrame(draw);
+});
+
+const c = $("net"), x = c.getContext("2d");
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let d = [], w = 0, h = 0;
+const pointer = { x: -9999, y: -9999 };
+
+c.parentElement.addEventListener("pointermove", e => {
+  const r = c.getBoundingClientRect();
+  pointer.x = e.clientX - r.left;
+  pointer.y = e.clientY - r.top;
+});
+c.parentElement.addEventListener("pointerleave", () => {
+  pointer.x = -9999;
+  pointer.y = -9999;
+});
+
+function size() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  w = c.offsetWidth;
+  h = c.offsetHeight;
+  c.width = w * dpr;
+  c.height = h * dpr;
+  x.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const count = Math.min(54, Math.max(18, Math.floor(w / 24)));
+  d = Array.from({ length: count }, () => ({
+    x: Math.random() * w,
+    y: Math.random() * h,
+    a: (Math.random() - .5) * .38,
+    b: (Math.random() - .5) * .38,
+    r: 1.1 + Math.random() * 1.1
+  }));
 }
-addEventListener("resize", size); size(); draw();
+
+function draw() {
+  x.clearRect(0, 0, w, h);
+  for (let i = 0; i < d.length; i++) {
+    const p = d[i];
+    if (!reduceMotion) {
+      p.x += p.a;
+      p.y += p.b;
+      if (p.x < 0 || p.x > w) p.a *= -1;
+      if (p.y < 0 || p.y > h) p.b *= -1;
+    }
+
+    x.fillStyle = "rgba(216,190,130,0.45)";
+    x.beginPath();
+    x.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    x.fill();
+
+    for (let j = i + 1; j < d.length; j++) {
+      const q = d[j];
+      const dist = Math.hypot(p.x - q.x, p.y - q.y);
+      if (dist < 118) {
+        const alpha = (1 - dist / 118) * 0.22;
+        x.strokeStyle = `rgba(216,190,130,${alpha.toFixed(3)})`;
+        x.lineWidth = 0.85;
+        x.beginPath();
+        x.moveTo(p.x, p.y);
+        x.lineTo(q.x, q.y);
+        x.stroke();
+      }
+    }
+
+    const pDist = Math.hypot(p.x - pointer.x, p.y - pointer.y);
+    if (pDist < 150) {
+      const alpha = (1 - pDist / 150) * 0.32;
+      x.strokeStyle = `rgba(68,201,174,${alpha.toFixed(3)})`;
+      x.lineWidth = 0.9;
+      x.beginPath();
+      x.moveTo(p.x, p.y);
+      x.lineTo(pointer.x, pointer.y);
+      x.stroke();
+    }
+  }
+  if (!reduceMotion) requestAnimationFrame(draw);
+}
+
+addEventListener("resize", () => { size(); if (reduceMotion) draw(); });
+size();
+draw();
 </script>
 </body>
 </html>
